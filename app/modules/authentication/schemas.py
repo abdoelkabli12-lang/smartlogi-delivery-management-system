@@ -1,4 +1,5 @@
-from pydantic import BaseModel, EmailStr, ConfigDict
+from pydantic import BaseModel, ConfigDict, EmailStr
+
 from app.modules.authentication.models import UserRole
 
 
@@ -18,3 +19,8 @@ class UserResponse(BaseModel):
   role: UserRole
   is_active:bool
   model_config = ConfigDict(from_attributes=True)
+
+
+class LoginResponse(UserResponse):
+  access_token: str
+  token_type: str = "bearer"
