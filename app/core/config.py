@@ -6,6 +6,7 @@ class Settings (BaseSettings) :
   DATABASE_URL: str
   LLM_API_URL: str
   LLM_API_KEY: str
+  LLM_MODEL_NAME: str
   DEBUG: bool
   model_config = SettingsConfigDict(
     env_file=".env",
