@@ -44,4 +44,4 @@ class Parcel(Base):
   recipient: Mapped[Recipient] = relationship("Recipient", back_populates="parcels")
   courier: Mapped[Courier | None] = relationship("Courier", back_populates="parcels")
   zone: Mapped[Zone] = relationship("Zone", back_populates="parcels")
-history: Mapped[list[DeliveryHistory]] = relationship("DeliveryHistory", back_populates="parcel")
+  history: Mapped[list[DeliveryHistory]] = relationship("DeliveryHistory", back_populates="parcel")
