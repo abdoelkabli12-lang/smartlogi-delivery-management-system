@@ -25,6 +25,10 @@ def record_delivery_history(
     history = repository.create_delivery_history(
         db, parcel_id, status, comment
     )
+    parcel = parcel_repository.get_parcel_by_id(db, parcel_id)
+    if parcel is None:
+        raise ValueError("Parcel not found")
+    parcel.status = status
     db.commit()
     db.refresh(history)
     return history
