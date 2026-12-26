@@ -1,18 +1,22 @@
 from __future__ import annotations
-from sqlalchemy.orm import Mapped, mapped_column, relationship
-from sqlalchemy import DateTime, Enum as SQLAlchemyEnum, ForeignKey, Numeric, String, Text, func
-from app.core.database import Base
+
 from datetime import datetime
 from decimal import Decimal
 from enum import Enum as PyEnum
 from typing import TYPE_CHECKING
 
+from sqlalchemy import DateTime, ForeignKey, Numeric, String, Text, func
+from sqlalchemy import Enum as SQLAlchemyEnum
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+
+from app.core.database import Base
+
 if TYPE_CHECKING:
   from app.modules.clients.models import Client
-  from app.modules.recipients.models import Recipient
   from app.modules.couriers.models import Courier
-  from app.modules.zones.models import Zone
   from app.modules.delivery_history.models import DeliveryHistory
+  from app.modules.recipients.models import Recipient
+  from app.modules.zones.models import Zone
 
 class ParcelStatus(PyEnum):
   CREATED = "created"
@@ -34,7 +38,7 @@ class Parcel(Base):
   status: Mapped[ParcelStatus] = mapped_column(SQLAlchemyEnum(ParcelStatus, values_callable=lambda enum: [member.value for member in enum]), nullable=False, default=ParcelStatus.CREATED)
   priority: Mapped[ParcelPriority] = mapped_column(SQLAlchemyEnum(ParcelPriority, values_callable=lambda enum: [member.value for member in enum]), nullable=False, default=ParcelPriority.NORMAL)
   destination_city: Mapped[str] = mapped_column(String(100), nullable=False)
-  proof_of_delivery: Mapped[str] | None = mapped_column(String, nullable=True)
+  proof_of_delivery: Mapped[str | None] = mapped_column(String, nullable=True)
   courier_id: Mapped[int | None] = mapped_column(ForeignKey("couriers.id", ondelete="SET NULL"), nullable=True)
   client_id: Mapped[int] = mapped_column(ForeignKey("clients.id", ondelete="RESTRICT"), nullable=False)
   recipient_id: Mapped[int] = mapped_column(ForeignKey("recipients.id", ondelete="RESTRICT"), nullable=False)
