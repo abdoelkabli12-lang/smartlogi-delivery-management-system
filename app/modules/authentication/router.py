@@ -1,10 +1,11 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
+from app.core.authorization import require_roles
 from app.core.dependencies import get_current_user, get_db
 from app.core.security import create_access_token
 from app.modules.authentication import service
-from app.modules.authentication.models import User
+from app.modules.authentication.models import User, UserRole
 from app.modules.authentication.schemas import (
   LoginResponse,
   UserCreate,
@@ -46,7 +47,11 @@ def get_me(current_user: User = Depends(get_current_user)) -> UserResponse:
   return current_user
 
 @auth_router.delete("/users/{user_id}", status_code=status.HTTP_204_NO_CONTENT)
-def delete(user_id: int, db: Session = Depends(get_db)) -> None:
+def delete(
+  user_id: int,
+  db: Session = Depends(get_db),
+  _current_user: User = Depends(require_roles(UserRole.LOGISTICS_MANAGER)),
+) -> None:
   try:
     service.delete_user(db, user_id)
   except ValueError:
